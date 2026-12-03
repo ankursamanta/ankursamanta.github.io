@@ -37,6 +37,7 @@
     .pubs { counter-reset: pub; }
     .pubs li { counter-increment: pub; position: relative; padding-left: 32px; }
     .pubs li::before { content: "[" counter(pub) "]"; position: absolute; left: 0; top: 1px; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+    ul.bullets ul { list-style: circle; padding-left: 18px; margin: 2px 0 0; }
     .refs, .refs a { color: var(--muted); }
     .refs a:hover { color: var(--accent); }
 
@@ -124,13 +125,17 @@
           <div class="entry-title">Columbia University, LIINC Lab, <span class="entry-role">Graduate Student Researcher</span></div>
           <div class="entry-date">Sep 2024 – present</div>
         </div>
-        <p class="entry-lead">Thesis: building better credit assignment mechanisms as we scale intelligent systems (in collaboration with Meta AI)</p>
+        <p class="entry-lead">Thesis: building better credit assignment mechanisms as we scale intelligent systems, moving from uniform, trajectory-level credit toward temporal and causal credit assignment (in collaboration with Meta AI)</p>
+        <p class="entry-note">Scaling RL to long horizons amplifies the credit assignment problem, which hinges on two key choices: which states to focus learning on, and how to evaluate actions sampled from those states.</p>
         <ul class="bullets">
-          <li><strong>Where to focus learning:</strong> Showed that models can localize the first wrong step in their own failed reasoning, and used resets to those steps to turn a single outcome reward into denser, counterfactual credit <span class="refs">[<a class="ref" href="#pub-srpo">5</a>, <a class="ref" href="#pub-thought-ics">9</a>]</span></li>
-          <li><strong>Valuing actions when you can't rewind:</strong> For live multi-turn agents, learned turn-level Q-functions from logged conversations as a stand-in for resampling, enabling RL without a user simulator <span class="refs">[<a class="ref" href="#pub-iterpo">3</a>]</span></li>
-          <li><strong>Credit for research decisions:</strong> Extended credit assignment to autoresearch by training the meta-reasoning decisions that allocate research effort with a cross-environment generative critic <span class="refs">[<a class="ref" href="#pub-mira">2</a>]</span>, and studied how long-horizon inference compounds across agent swarms <span class="refs">[<a class="ref" href="#pub-gitswarm">1</a>]</span></li>
-          <li><strong>Signals without external supervision:</strong> Trained models to self-improve by learning from multi-agent debate consensus <span class="refs">[<a class="ref" href="#pub-maca">10</a>]</span></li>
-          <li><strong>Diagnosing learning signals:</strong> Benchmarks and analyses of belief updating <span class="refs">[<a class="ref" href="#pub-bayesbench">4</a>]</span>, reward hacking <span class="refs">[<a class="ref" href="#pub-hack-verifiable">6</a>]</span>, and gradient imbalance in multi-task RL <span class="refs">[<a class="ref" href="#pub-gradients">8</a>]</span></li>
+          <li><strong>Which states to focus learning on:</strong> Used resets as a primitive, returning to an improvable state in a failed trajectory and resampling counterfactual continuations from there. Modeling this as conservative policy iteration with a credit-assignment oracle shows sample-efficiency gains over random resets, and in practice, models can identify erroneous steps in failed reasoning traces, backtrack, and learn from those counterfactuals <span class="refs">[<a class="ref" href="#pub-srpo">5</a>, <a class="ref" href="#pub-thought-ics">9</a>]</span></li>
+          <li><strong>How to evaluate actions:</strong> Learned value functions that amortize counterfactual rollouts, giving a denser signal at intermediate steps than the sparse terminal outcome
+            <ul>
+              <li><em>Live multi-turn deployments:</em> Learned a turn-level Q-function from logged conversations to forecast downstream return, letting the policy improve without a user simulator in the loop <span class="refs">[<a class="ref" href="#pub-iterpo">3</a>]</span></li>
+              <li><em>Open-ended autoresearch:</em> Learned decision-level value functions, pretrained across environments as a prior for valuing partial progress, to assign delayed credit each time the agent chooses what to investigate next <span class="refs">[<a class="ref" href="#pub-mira">2</a>]</span></li>
+            </ul>
+          </li>
+          <li><strong>Related:</strong> Compounding long-horizon inference across agent swarms <span class="refs">[<a class="ref" href="#pub-gitswarm">1</a>]</span>; self-improvement from multi-agent debate <span class="refs">[<a class="ref" href="#pub-maca">10</a>]</span>; analyses of belief updating <span class="refs">[<a class="ref" href="#pub-bayesbench">4</a>]</span>, reward hacking <span class="refs">[<a class="ref" href="#pub-hack-verifiable">6</a>]</span>, and gradient imbalance in multi-task RL <span class="refs">[<a class="ref" href="#pub-gradients">8</a>]</span></li>
         </ul>
         <p class="entry-label">Other</p>
         <ul class="bullets">
