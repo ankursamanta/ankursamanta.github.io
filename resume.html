@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ankur Samanta - Resume</title>
+  <meta name="description" content="Resume of Ankur Samanta, Ph.D. candidate at Columbia University.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Resume-only styles. Shared colors and fonts come from style.css. */
+    .cv-head { margin-top: 40px; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+    .cv-head h1 { margin-bottom: 2px; }
+    .cv-tagline { color: var(--muted); margin: 0 0 10px; }
+    .cv-contact { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14.5px; margin: 0; }
+    .cv-contact span { color: var(--muted); }
+    .print-btn { flex-shrink: 0; margin-top: 10px; font: 500 14px Inter, system-ui, sans-serif; color: var(--accent);
+      background: none; border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+    .print-btn:hover { border-color: var(--accent); }
+    .entry { margin-bottom: 16px; line-height: 1.45; }
+    .entry-head { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
+    .entry-title { font-weight: 600; font-size: 15px; }
+    .entry-role { font-style: italic; font-weight: 400; }
+    .entry-date { color: var(--muted); font-size: 13.5px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .entry-note { font-size: 14px; margin: 2px 0 0; }
+    .entry-lead { font-size: 14px; font-weight: 500; margin: 2px 0 0; }
+    .entry-label { font-size: 13.5px; color: var(--muted); margin: 6px 0 0; }
+    ul.bullets { list-style: disc; padding-left: 20px; margin: 4px 0 0; font-size: 14px; }
+    ul.bullets li { margin-bottom: 2px; }
+    @media (max-width: 560px) {
+      .cv-head { flex-direction: column; }
+      .print-btn { margin-top: 0; }
+      .entry-head { flex-direction: column; gap: 0; }
+    }
+
+    @page { size: letter; margin: 0.45in 0.5in; }
+    @media print {
+      :root { --bg: #fff; --fg: #111; --muted: #555; --line: #ddd; --accent: #2457c5; }
+      body { font-size: 10pt; line-height: 1.3; background: #fff; }
+      .site-header, .print-btn, footer { display: none; }
+      main { max-width: none; padding: 0; }
+      .cv-head { margin-top: 0; }
+      h1 { font-size: 20pt; }
+      .cv-tagline { margin-bottom: 4px; }
+      h2 { font-size: 12.5pt; margin: 10px 0 5px; padding-bottom: 2px; break-after: avoid; }
+      .cv-contact { font-size: 9pt; }
+      .entry { margin-bottom: 6px; line-height: 1.3; }
+      .entry-head { break-after: avoid; }
+      ul.bullets li, .pubs li { break-inside: avoid; }
+      ul.bullets li { margin-bottom: 0; }
+      .entry-title, .pub-title { font-size: 10pt; }
+      .entry-date, .entry-label, .pub-authors, .pub-meta { font-size: 8.75pt; }
+      .entry-note, .entry-lead, ul.bullets { font-size: 9pt; }
+      .entry-label { margin-top: 2px; }
+      .pub-workshop { font-size: 8pt; }
+      .pubs li { margin-bottom: 5px; line-height: 1.3; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav>
+      <a class="brand" href="./">Ankur Samanta</a>
+      <div class="links">
+        <a href="./#publications">Publications</a>
+        <a href="resume.html">Resume</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="cv-head">
+      <div>
+        <h1>Ankur Samanta</h1>
+        <p class="cv-tagline">Ph.D. Candidate, Columbia University</p>
+        <p class="cv-contact">
+          <a href="mailto:rishu.samanta@gmail.com">rishu.samanta@gmail.com</a>
+          <a href="https://ankursamanta.github.io/">ankursamanta.github.io</a>
+          <a href="https://scholar.google.com/citations?user=iA9pN_QAAAAJ">Google Scholar</a>
+          <a href="https://github.com/Ankur-Samanta">GitHub</a>
+          <a href="https://www.linkedin.com/in/ankursamanta/">LinkedIn</a>
+          <a href="https://x.com/Ankur_Samanta_">X (Twitter)</a>
+          <span>New York, NY</span>
+        </p>
+      </div>
+      <button class="print-btn" onclick="window.print()">Download PDF</button>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">Columbia University, <span class="entry-role">Ph.D., Artificial Intelligence</span></div>
+          <div class="entry-date">Sep 2024 – present</div>
+        </div>
+        <p class="entry-note">Laboratory for Intelligent Imaging and Neural Computing (LIINC), advised by Prof. Paul Sajda, Biomedical Engineering</p>
+        <p class="entry-note">Focus: LLM self-improvement, credit assignment, reinforcement learning, user adaptation</p>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">University of Toronto, <span class="entry-role">B.A.Sc., Computer Engineering</span></div>
+          <div class="entry-date">Aug 2020 – Apr 2024</div>
+        </div>
+        <p class="entry-note">AI Minor; Dean's List Scholar; International Scholar Award; Centennial Senior Project Award (top ECE capstone)</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Research Experience</h2>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">Columbia University, LIINC Lab, <span class="entry-role">Graduate Student Researcher</span></div>
+          <div class="entry-date">Sep 2024 – present</div>
+        </div>
+        <p class="entry-lead">Language model research in collaboration with Meta AI</p>
+        <ul class="bullets">
+          <li>Self-improving internal consistency via multi-agent self-debate during post-training</li>
+          <li>Self-correction through brain-inspired structured backtracking and resampling, within a thought-level MDP framework</li>
+          <li>Self-play RL through self-correction vs. repeated sampling</li>
+          <li>Evaluating in-context prior and belief updating (single- vs. multi-turn) and adaptation to stochastic environment feedback</li>
+          <li>Multi-turn preference learning and the emergence of sycophancy (e.g., through recursive reinforcement)</li>
+          <li>Multi-turn RL for agent self-play in negotiation and purchasing scenarios, simulating and influencing customer and business behavior</li>
+        </ul>
+        <p class="entry-label">Other</p>
+        <ul class="bullets">
+          <li>Implicit preference modeling from physiological data (e.g., gaze and eye-tracking)</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">University of Toronto, ECE Capstone, <span class="entry-role">Team Lead</span></div>
+          <div class="entry-date">Sep 2023 – Aug 2024</div>
+        </div>
+        <ul class="bullets">
+          <li>Trained graph-to-sequence molecular foundation models for both graph embedding and graph generation</li>
+          <li>Designed a novel molecular graph tokenizer for chemically accurate molecular graph decomposition</li>
+          <li>Fine-tuned embedding models for property prediction; used contrastive learning and multi-vector search for multi-property molecular optimization, and cross-encoders for drug–drug interaction modeling and analogue reranking</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">University of Toronto, ECE Thesis, <span class="entry-role">AI Intern</span></div>
+          <div class="entry-date">Sep 2023 – Apr 2024</div>
+        </div>
+        <p class="entry-lead">Led development of a clinical LLM platform for the Unity Health Toronto hospital network</p>
+        <ul class="bullets">
+          <li>Implemented and internally deployed a hybrid knowledge-graph and vector-database retrieval-augmented generation (RAG) framework for hospital question answering</li>
+          <li>Built an on-premise, data-secure, model-agnostic inference platform for open-source LLMs on compute-constrained GPU clusters, with supporting infrastructure and tooling</li>
+          <li>Researched methods for reducing hallucination, citing document sources, and refusal conditioning in Q&amp;A tasks</li>
+          <li>Created model-agnostic Q&amp;A, RAG, and summarization pipelines; dynamic indexing for repositories and file structures; and tokenization and embedding pipelines for slides, spreadsheets, code, and other formats</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">Stanford Cardiovascular Institute, ADDReB Lab, <span class="entry-role">Clinical AI Intern</span></div>
+          <div class="entry-date">May 2022 – Apr 2023</div>
+        </div>
+        <p class="entry-note">Supervised by Prof. Jayakumar Rajadas</p>
+        <ul class="bullets">
+          <li>Created a novel multi-modal Transformer for real-time cardiac abnormality classification (MVMTnet)</li>
+          <li>Built a nanoparticle tracking pipeline for particle classification and trajectory modeling on microscopy data</li>
+          <li>Developed a 3D sequential Transformer and capsule network for volumetric MRI segmentation and modeling of brain fluid deposits</li>
+          <li>Implemented real-time 3D reconstruction pipelines for TEE and ultrasound imaging (point-cloud registration and classification)</li>
+          <li>Designed a 3D brain modeling tool combining MRI scans with 3D medical thermography to model spatial and thermal data</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Work Experience</h2>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">AI Asset, LLC, <span class="entry-role">AI Engineer</span></div>
+          <div class="entry-date">Jul 2024 – Jan 2025</div>
+        </div>
+        <p class="entry-lead">Developed an agentic LLM platform for automated DoD/Navy maintenance form filling in low-compute, secure environments</p>
+        <ul class="bullets">
+          <li>Built a hierarchical multi-agent LLM workflow with prompt optimization, tool calling, post-hoc retrieval citations, acronym replacement, structured context handling, self-play refinement, chat history, and specialized roles</li>
+          <li>Implemented RLAIF pipelines to align agent LLMs with preference learning: trained critique models on limited expert annotations to scale AI feedback to large datasets, and generated preference data from real-time sailor interactions</li>
+          <li>Deployed on- and off-premise training platforms with automated alignment and fine-tuning pipelines, supporting pairwise, ranked-choice, and score-based preference data, SFT data, and domain-specific technical documents</li>
+          <li>Designed structured-data and graph RAG pipelines using multi-vector search to improve retrieval and generation</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">Cohere, <span class="entry-role">Machine Learning Engineering Intern</span></div>
+          <div class="entry-date">May 2023 – Aug 2023</div>
+        </div>
+        <p class="entry-lead">Led development of Cohere's prototype multi-modal, multi-vector image embedding model for enterprise search</p>
+        <ul class="bullets">
+          <li>Designed and aligned Vision Transformers to Cohere's text embedding models, improving retrieval ranking accuracy by 8% over text-only models (image embedding models shipped internally by end of term)</li>
+          <li>Built cross-encoder models for multi-modal retrieval reranking and multi-modal document embedding</li>
+          <li>Trained multi-vector Vision Transformers and tested a multi-modal, multi-vector embedding model for slides and enterprise charts (demonstrated retrieval of chart images from text prompts and added .pptx support)</li>
+          <li>Implemented and evaluated custom distributed, multi-vector, multi-modal contrastive retrieval losses</li>
+          <li>Configured an end-to-end distributed ML pipeline covering data, training, fine-tuning, and serving (parallelism, sharding, iterable datasets, node splitting, deployment), with Google Cloud integration</li>
+          <li>Converted code into multi-stage conversations for code LLM training (team effort led to a 6% increase in code eval accuracy)</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">Unity Health Toronto, <span class="entry-role">AI Intern</span></div>
+          <div class="entry-date">Jul 2023 – Sep 2023</div>
+        </div>
+        <ul class="bullets">
+          <li>Built ensemble ML systems combining Transformers and physics-based models to automate breath phase detection (98.05% accuracy)</li>
+          <li>Applied clustering and vector-based multivariate waveform analysis to patient monitoring, predicting whether patient breathing matches ventilator settings</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">VividQ, <span class="entry-role">Computer Vision Intern</span></div>
+          <div class="entry-date">May 2022 – Sep 2022</div>
+        </div>
+        <ul class="bullets">
+          <li>Developed a camera-in-the-loop neural network system for gradient-based optimization of non-differentiable physical systems, used to model and correct SLM pixel crosstalk in the Fresnel region (remote operation via Arduino)</li>
+          <li>Built a low-compute, scalable ML pipeline deployable on holographic projectors for real-time optimization</li>
+          <li>Developed parameterized wave propagation and phase retrieval models for physically relevant performance insights</li>
+          <li>Designed a 3D Fresnel hologram segmentation technique using radial convolutions and stacked multi-layer masking</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">VividQ, <span class="entry-role">Software Engineering Intern</span></div>
+          <div class="entry-date">Jun 2021 – May 2022</div>
+        </div>
+        <p class="entry-note">Conducted as a fellow at the R42 Group / AI Institute</p>
+        <ul class="bullets">
+          <li>Led development of a novel real-time 3D data streaming pipeline that enabled the world's first live 3D holographic conference call</li>
+          <li>Wrote software for 3D hologram projection and for depth-data extraction, encoding, and transmission</li>
+          <li>Built an app for capturing live RGBZ point-cloud data from smartphones</li>
+          <li>Implemented 3D reconstruction and holographic streaming techniques from smartphone camera data</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="publications">
+      <h2>Publications</h2>
+      <p class="muted" style="font-size: 13px; margin-top: -4px;">* Equal contribution</p>
+      <ol class="pubs">
+        <li>
+          <div class="pub-title">GitSwarm: Decentralized Compounding Inference</div>
+          <div class="pub-authors">Vedant Shah, <strong>Ankur Samanta</strong>, Paras Dahal, Mikhail Plekhanov, Carole-Jean Wu, Scott Yih, Remi Munos, Rob Fergus, Jakob Foerster, Ruslan Salakhutdinov, Sanjeev Arora, Jason Weston, Aaron Courville, Anirudh Goyal</div>
+          <div class="pub-meta"><span class="pub-venue">arXiv 2026</span><span class="pub-links"><a href="https://arxiv.org/abs/2610.04862">Paper</a></span></div>
+        </li>
+        <li>
+          <div class="pub-title">Learning What to Investigate Next: Meta-Reasoning for Long-Horizon Research Agents</div>
+          <div class="pub-authors"><strong>Ankur Samanta</strong>, Yonathan Efroni, Paul Sajda, Kaveh Hassani, Anirudh Goyal</div>
+          <div class="pub-meta"><span class="pub-venue">arXiv 2026</span><span class="pub-links"><a href="https://arxiv.org/abs/2610.02525">Paper</a><a href="https://www.youtube.com/watch?v=_PR2CKgEht8">Video</a></span></div>
+        </li>
+        <li>
+          <div class="pub-title">Iterative Policy Optimization: Batch-Online Multi-Turn RL via Single-Turn RL</div>
+          <div class="pub-authors">Daniel R. Jiang*, <strong>Ankur Samanta*</strong>, Yukai Yang, Jalaj Bhandari, Rémi Munos, Tyler Lu</div>
+          <div class="pub-meta"><span class="pub-venue">NeurIPS 2026</span><span class="pub-links"><a href="https://arxiv.org/abs/2511.21638">Paper</a><a href="https://iterativepo.github.io/">Blog</a><a href="https://github.com/IterativeGRPO/IterativeGRPO">Code</a></span></div>
+          <div class="pub-workshop">ICLR 2026 Workshop on Lifelong Agents: Learning, Aligning, Evolving</div>
+        </li>
+        <li>
+          <div class="pub-title">BayesBench: Evaluating LLM Belief Trajectories Under Multi-Turn Evidence Accumulation</div>
+          <div class="pub-authors"><strong>Ankur Samanta</strong>, Akshayaa Magesh, Tal Lancewicki, Ayush Jain, Youliang Yu, Paul Sajda, Kaveh Hassani, Aditya Modi, Daniel R. Jiang, Yonathan Efroni</div>
+          <div class="pub-meta"><span class="pub-venue">arXiv 2026</span><span class="pub-links"><a href="https://arxiv.org/abs/2606.30850">Paper</a><a href="https://bayesbenchllm.github.io/">Blog</a><a href="https://github.com/Ankur-Samanta/BayesBench">Code</a></span></div>
+        </li>
+        <li>
+          <div class="pub-title">Credit Assignment with Resets in Language Model Reasoning</div>
+          <div class="pub-authors"><strong>Ankur Samanta</strong>, Akshayaa Magesh, Ayush Jain, Youliang Yu, Daniel Jiang, Kavosh Asadi, Kaveh Hassani, Paul Sajda, Jalaj Bhandari, Yonathan Efroni</div>
+          <div class="pub-meta"><span class="pub-venue">NeurIPS 2026</span><span class="pub-links"><a href="https://arxiv.org/abs/2605.25507">Paper</a><a href="https://reasoningresets.github.io/">Blog</a></span></div>
+        </li>
+        <li>
+          <div class="pub-title">Hack-Verifiable Environments: Towards Evaluating Reward Hacking at Scale</div>
+          <div class="pub-authors">Amit Roth, <strong>Ankur Samanta</strong>, Matan Halevy, Yoav Levine, Yonathan Efroni</div>
+          <div class="pub-meta"><span class="pub-venue">NeurIPS 2026</span><span class="pub-links"><a href="https://arxiv.org/abs/2605.20744">Paper</a></span></div>
+        </li>
+        <li>
+          <div class="pub-title">Gaze Patterns Predict Preference and Confidence in Pairwise AI Image Evaluation</div>
+          <div class="pub-authors">Nikolas Papadopoulos, Shreenithi Navaneethan, Sheng Bai, <strong>Ankur Samanta</strong>, Paul Sajda</div>
+          <div class="pub-meta"><span class="pub-venue">ACM 2026</span><span class="pub-links"><a href="https://arxiv.org/abs/2603.24849">Paper</a><a href="https://doi.org/10.1145/3797246.3803031">DOI</a></span></div>
+        </li>
+        <li>
+          <div class="pub-title">Imbalanced Gradients in RL Post-Training of Multi-Task LLMs</div>
+          <div class="pub-authors">Runzhe Wu, <strong>Ankur Samanta</strong>, Ayush Jain, Scott Fujimoto, Jeongyeol Kwon, Ben Kretzu, Youliang Yu, Kaveh Hassani, Boris Vidolov, Yonathan Efroni</div>
+          <div class="pub-meta"><span class="pub-venue">Findings of EACL 2026</span><span class="pub-links"><a href="https://arxiv.org/abs/2510.19178">Paper</a></span></div>
+        </li>
+        <li>
+          <div class="pub-title">Structure Enables Effective Self-Localization of Errors in LLMs</div>
+          <div class="pub-authors"><strong>Ankur Samanta</strong>, Akshayaa Magesh, Ayush Jain, Kavosh Asadi, Youliang Yu, Daniel Jiang, Boris Vidolov, Kaveh Hassani, Paul Sajda, Jalaj Bhandari, Yonathan Efroni</div>
+          <div class="pub-meta"><span class="pub-venue">ICML 2026</span><span class="pub-links"><a href="https://arxiv.org/abs/2602.02416">Paper</a></span></div>
+          <div class="pub-workshop">ICLR 2026 Workshop on AI with Recursive Self-Improvement</div>
+        </li>
+        <li>
+          <div class="pub-title">Self-Improvement of Language Models by Post-Training on Multi-Agent Debate</div>
+          <div class="pub-authors"><strong>Ankur Samanta</strong>, Akshayaa Magesh, Runzhe Wu, Ayush Jain, Youliang Yu, Daniel Jiang, Boris Vidolov, Paul Sajda, Yonathan Efroni, Kaveh Hassani</div>
+          <div class="pub-meta"><span class="pub-venue pub-workshop">ICLR 2026 MALGAI Workshop</span><span class="pub-links"><a href="https://arxiv.org/abs/2509.15172">Paper</a><a href="https://github.com/Ankur-Samanta/maca">Code</a></span></div>
+        </li>
+        <li>
+          <div class="pub-title">Advances in Therapeutics for Chronic Lung Diseases: From Standard Therapies to Emerging Breakthroughs</div>
+          <div class="pub-authors">Kyle D. Brewer, Niki V. Santo, <strong>Ankur Samanta</strong>, Ronjon Nag, Artem A. Trotsyuk, Jayakumar Rajadas</div>
+          <div class="pub-meta"><span class="pub-venue">Journal of Clinical Medicine 2025</span><span class="pub-links"><a href="https://doi.org/10.3390/jcm14093118">Paper</a></span></div>
+        </li>
+        <li>
+          <div class="pub-title">FragmentNet: Adaptive Graph Fragmentation for Graph-to-Sequence Molecular Representation Learning</div>
+          <div class="pub-authors"><strong>Ankur Samanta</strong>, Rohan Gupta, Aditi Misra, Christian McIntosh Clarke, Jayakumar Rajadas</div>
+          <div class="pub-meta"><span class="pub-venue">arXiv 2025</span><span class="pub-links"><a href="https://arxiv.org/abs/2502.01184">Paper</a></span></div>
+        </li>
+        <li>
+          <div class="pub-title">MVMTnet: A Multi-variate Multi-modal Transformer for Multi-class Classification of Cardiac Irregularities Using ECG Waveforms and Clinical Notes</div>
+          <div class="pub-authors"><strong>Ankur Samanta</strong>, Mark Karlov, Meghna Ravikumar, Christian McIntosh Clarke, Jayakumar Rajadas, Kaveh Hassani</div>
+          <div class="pub-meta"><span class="pub-venue">arXiv 2023 · Poster at Stanford CVRS 2023</span><span class="pub-links"><a href="https://arxiv.org/abs/2302.11021">Paper</a></span></div>
+        </li>
+        <li>
+          <div class="pub-title">A Novel Real-Time Full-Color 3D Holographic (Diffractive) Video Capture, Processing, and Transmission Pipeline Using Off-The-Shelf Hardware</div>
+          <div class="pub-authors"><strong>Ankur Samanta</strong>, Gregor Mackenzie, Tyler Rathkamp, Adrian Cable, Darran Milne, Andrzej Kaczorowski, Ronjon Nag</div>
+          <div class="pub-meta"><span class="pub-venue">SID Display Week 2022</span><span class="pub-links"><a href="https://arxiv.org/abs/2502.01695">Paper</a><a href="https://doi.org/10.1002/sdtp.15622">DOI</a></span></div>
+        </li>
+        <li>
+          <div class="pub-title">What is Emotional AI?</div>
+          <div class="pub-meta"><span class="pub-venue">Book, 2021</span><span class="pub-links"><a href="https://bit.ly/whatisemotionalai">Link</a></span></div>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>Last updated December 2026</footer>
+</body>
+</html>
