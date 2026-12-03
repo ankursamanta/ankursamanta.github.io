@@ -34,6 +34,12 @@
       .entry-head { flex-direction: column; gap: 0; }
     }
 
+    .pubs { counter-reset: pub; }
+    .pubs li { counter-increment: pub; position: relative; padding-left: 32px; }
+    .pubs li::before { content: "[" counter(pub) "]"; position: absolute; left: 0; top: 1px; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+    .refs, .refs a { color: var(--muted); }
+    .refs a:hover { color: var(--accent); }
+
     @page { size: letter; margin: 0.45in 0.5in; }
     @media print {
       :root { --bg: #fff; --fg: #111; --muted: #555; --line: #ddd; --accent: #2457c5; }
@@ -55,6 +61,8 @@
       .entry-label { margin-top: 2px; }
       .pub-workshop { font-size: 8pt; }
       .pubs li { margin-bottom: 5px; line-height: 1.3; }
+      .pubs li { padding-left: 26px; }
+      .pubs li::before { font-size: 8.75pt; top: 0; }
     }
   </style>
 </head>
@@ -116,14 +124,13 @@
           <div class="entry-title">Columbia University, LIINC Lab, <span class="entry-role">Graduate Student Researcher</span></div>
           <div class="entry-date">Sep 2024 – present</div>
         </div>
-        <p class="entry-lead">Language model research in collaboration with Meta AI</p>
+        <p class="entry-lead">Thesis: building better credit assignment mechanisms as we scale intelligent systems (in collaboration with Meta AI)</p>
         <ul class="bullets">
-          <li>Self-improving internal consistency via multi-agent self-debate during post-training</li>
-          <li>Self-correction through brain-inspired structured backtracking and resampling, within a thought-level MDP framework</li>
-          <li>Self-play RL through self-correction vs. repeated sampling</li>
-          <li>Evaluating in-context prior and belief updating (single- vs. multi-turn) and adaptation to stochastic environment feedback</li>
-          <li>Multi-turn preference learning and the emergence of sycophancy (e.g., through recursive reinforcement)</li>
-          <li>Multi-turn RL for agent self-play in negotiation and purchasing scenarios, simulating and influencing customer and business behavior</li>
+          <li><strong>Where to focus learning:</strong> Showed that models can localize the first wrong step in their own failed reasoning, and used resets to those steps to turn a single outcome reward into denser, counterfactual credit <span class="refs">[<a class="ref" href="#pub-srpo">5</a>, <a class="ref" href="#pub-thought-ics">9</a>]</span></li>
+          <li><strong>Valuing actions when you can't rewind:</strong> For live multi-turn agents, learned turn-level Q-functions from logged conversations as a stand-in for resampling, enabling RL without a user simulator <span class="refs">[<a class="ref" href="#pub-iterpo">3</a>]</span></li>
+          <li><strong>Credit for research decisions:</strong> Extended credit assignment to autoresearch by training the meta-reasoning decisions that allocate research effort with a cross-environment generative critic <span class="refs">[<a class="ref" href="#pub-mira">2</a>]</span>, and made long-horizon inference compound across agent swarms <span class="refs">[<a class="ref" href="#pub-gitswarm">1</a>]</span></li>
+          <li><strong>Signals without external supervision:</strong> Trained models to self-improve by learning from multi-agent debate consensus <span class="refs">[<a class="ref" href="#pub-maca">10</a>]</span></li>
+          <li><strong>Measuring what the reward misses:</strong> Benchmarks and analyses of belief updating <span class="refs">[<a class="ref" href="#pub-bayesbench">4</a>]</span>, reward hacking <span class="refs">[<a class="ref" href="#pub-hack-verifiable">6</a>]</span>, and gradient imbalance in multi-task RL <span class="refs">[<a class="ref" href="#pub-gradients">8</a>]</span></li>
         </ul>
         <p class="entry-label">Other</p>
         <ul class="bullets">
@@ -249,33 +256,33 @@
       <h2>Publications</h2>
       <p class="muted" style="font-size: 13px; margin-top: -4px;">* Equal contribution</p>
       <ol class="pubs">
-        <li>
+        <li id="pub-gitswarm">
           <div class="pub-title">GitSwarm: Decentralized Compounding Inference</div>
           <div class="pub-authors">Vedant Shah, <strong>Ankur Samanta</strong>, Paras Dahal, Mikhail Plekhanov, Carole-Jean Wu, Scott Yih, Remi Munos, Rob Fergus, Jakob Foerster, Ruslan Salakhutdinov, Sanjeev Arora, Jason Weston, Aaron Courville, Anirudh Goyal</div>
           <div class="pub-meta"><span class="pub-venue">arXiv 2026</span><span class="pub-links"><a href="https://arxiv.org/abs/2610.04862">Paper</a></span></div>
         </li>
-        <li>
+        <li id="pub-mira">
           <div class="pub-title">Learning What to Investigate Next: Meta-Reasoning for Long-Horizon Research Agents</div>
           <div class="pub-authors"><strong>Ankur Samanta</strong>, Yonathan Efroni, Paul Sajda, Kaveh Hassani, Anirudh Goyal</div>
           <div class="pub-meta"><span class="pub-venue">arXiv 2026</span><span class="pub-links"><a href="https://arxiv.org/abs/2610.02525">Paper</a><a href="https://www.youtube.com/watch?v=_PR2CKgEht8">Video</a></span></div>
         </li>
-        <li>
+        <li id="pub-iterpo">
           <div class="pub-title">Iterative Policy Optimization: Batch-Online Multi-Turn RL via Single-Turn RL</div>
           <div class="pub-authors">Daniel R. Jiang*, <strong>Ankur Samanta*</strong>, Yukai Yang, Jalaj Bhandari, Rémi Munos, Tyler Lu</div>
           <div class="pub-meta"><span class="pub-venue">NeurIPS 2026</span><span class="pub-links"><a href="https://arxiv.org/abs/2511.21638">Paper</a><a href="https://iterativepo.github.io/">Blog</a><a href="https://github.com/IterativeGRPO/IterativeGRPO">Code</a></span></div>
           <div class="pub-workshop">ICLR 2026 Workshop on Lifelong Agents: Learning, Aligning, Evolving</div>
         </li>
-        <li>
+        <li id="pub-bayesbench">
           <div class="pub-title">BayesBench: Evaluating LLM Belief Trajectories Under Multi-Turn Evidence Accumulation</div>
           <div class="pub-authors"><strong>Ankur Samanta</strong>, Akshayaa Magesh, Tal Lancewicki, Ayush Jain, Youliang Yu, Paul Sajda, Kaveh Hassani, Aditya Modi, Daniel R. Jiang, Yonathan Efroni</div>
           <div class="pub-meta"><span class="pub-venue">arXiv 2026</span><span class="pub-links"><a href="https://arxiv.org/abs/2606.30850">Paper</a><a href="https://bayesbenchllm.github.io/">Blog</a><a href="https://github.com/Ankur-Samanta/BayesBench">Code</a></span></div>
         </li>
-        <li>
+        <li id="pub-srpo">
           <div class="pub-title">Credit Assignment with Resets in Language Model Reasoning</div>
           <div class="pub-authors"><strong>Ankur Samanta</strong>, Akshayaa Magesh, Ayush Jain, Youliang Yu, Daniel Jiang, Kavosh Asadi, Kaveh Hassani, Paul Sajda, Jalaj Bhandari, Yonathan Efroni</div>
           <div class="pub-meta"><span class="pub-venue">NeurIPS 2026</span><span class="pub-links"><a href="https://arxiv.org/abs/2605.25507">Paper</a><a href="https://reasoningresets.github.io/">Blog</a></span></div>
         </li>
-        <li>
+        <li id="pub-hack-verifiable">
           <div class="pub-title">Hack-Verifiable Environments: Towards Evaluating Reward Hacking at Scale</div>
           <div class="pub-authors">Amit Roth, <strong>Ankur Samanta</strong>, Matan Halevy, Yoav Levine, Yonathan Efroni</div>
           <div class="pub-meta"><span class="pub-venue">NeurIPS 2026</span><span class="pub-links"><a href="https://arxiv.org/abs/2605.20744">Paper</a></span></div>
@@ -285,18 +292,18 @@
           <div class="pub-authors">Nikolas Papadopoulos, Shreenithi Navaneethan, Sheng Bai, <strong>Ankur Samanta</strong>, Paul Sajda</div>
           <div class="pub-meta"><span class="pub-venue">ACM 2026</span><span class="pub-links"><a href="https://arxiv.org/abs/2603.24849">Paper</a><a href="https://doi.org/10.1145/3797246.3803031">DOI</a></span></div>
         </li>
-        <li>
+        <li id="pub-gradients">
           <div class="pub-title">Imbalanced Gradients in RL Post-Training of Multi-Task LLMs</div>
           <div class="pub-authors">Runzhe Wu, <strong>Ankur Samanta</strong>, Ayush Jain, Scott Fujimoto, Jeongyeol Kwon, Ben Kretzu, Youliang Yu, Kaveh Hassani, Boris Vidolov, Yonathan Efroni</div>
           <div class="pub-meta"><span class="pub-venue">Findings of EACL 2026</span><span class="pub-links"><a href="https://arxiv.org/abs/2510.19178">Paper</a></span></div>
         </li>
-        <li>
+        <li id="pub-thought-ics">
           <div class="pub-title">Structure Enables Effective Self-Localization of Errors in LLMs</div>
           <div class="pub-authors"><strong>Ankur Samanta</strong>, Akshayaa Magesh, Ayush Jain, Kavosh Asadi, Youliang Yu, Daniel Jiang, Boris Vidolov, Kaveh Hassani, Paul Sajda, Jalaj Bhandari, Yonathan Efroni</div>
           <div class="pub-meta"><span class="pub-venue">ICML 2026</span><span class="pub-links"><a href="https://arxiv.org/abs/2602.02416">Paper</a></span></div>
           <div class="pub-workshop">ICLR 2026 Workshop on AI with Recursive Self-Improvement</div>
         </li>
-        <li>
+        <li id="pub-maca">
           <div class="pub-title">Self-Improvement of Language Models by Post-Training on Multi-Agent Debate</div>
           <div class="pub-authors"><strong>Ankur Samanta</strong>, Akshayaa Magesh, Runzhe Wu, Ayush Jain, Youliang Yu, Daniel Jiang, Boris Vidolov, Paul Sajda, Yonathan Efroni, Kaveh Hassani</div>
           <div class="pub-meta"><span class="pub-venue pub-workshop">ICLR 2026 MALGAI Workshop</span><span class="pub-links"><a href="https://arxiv.org/abs/2509.15172">Paper</a><a href="https://github.com/Ankur-Samanta/maca">Code</a></span></div>
@@ -330,5 +337,12 @@
   </main>
 
   <footer>Last updated December 2026</footer>
+  <script>
+    // Keep the [n] references in the Research section in sync with the publication order.
+    document.querySelectorAll("a.ref").forEach(function (a) {
+      var li = document.querySelector(a.getAttribute("href"));
+      if (li) a.textContent = Array.prototype.indexOf.call(li.parentNode.children, li) + 1;
+    });
+  </script>
 </body>
 </html>
