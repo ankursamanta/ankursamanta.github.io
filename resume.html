@@ -32,12 +32,15 @@
       .cv-head { flex-direction: column; }
       .print-btn { margin-top: 0; }
       .entry-head { flex-direction: column; gap: 0; }
+      .role-head { flex-direction: column; gap: 0; }
     }
 
     .pubs { counter-reset: pub; }
     .pubs li { counter-increment: pub; position: relative; padding-left: 32px; }
     .pubs li::before { content: "[" counter(pub) "]"; position: absolute; left: 0; top: 1px; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
     ul.bullets ul { list-style: circle; padding-left: 18px; margin: 2px 0 0; }
+    .cv-role { margin-top: 6px; }
+    .role-head { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; font-size: 14.5px; }
     .refs, .refs a { color: var(--muted); }
     .refs a:hover { color: var(--accent); }
 
@@ -54,6 +57,8 @@
       .cv-contact { font-size: 9pt; }
       .entry { margin-bottom: 6px; line-height: 1.3; }
       .entry-head { break-after: avoid; }
+      .cv-role { margin-top: 3px; }
+      .role-head { font-size: 9.5pt; break-after: avoid; }
       ul.bullets li, .pubs li { break-inside: avoid; }
       ul.bullets li { margin-bottom: 0; }
       .entry-title, .pub-title { font-size: 10pt; }
@@ -167,24 +172,29 @@
 
       <div class="entry">
         <div class="entry-head">
-          <div class="entry-title">Meta Superintelligence Labs (MSL), Reality Labs, <span class="entry-role">Research Scientist Intern</span></div>
-          <div class="entry-date">Jun 2026 – present</div>
+          <div class="entry-title">Meta</div>
+          <div class="entry-date">May 2025 – present</div>
         </div>
-        <ul class="bullets">
-          <li>Training autonomous research agents by focusing learning on the decisions that allocate research effort <span class="refs">[<a class="ref" href="#pub-mira">?</a>]</span></li>
-          <li>Scaling autonomous research with agent swarms: training, harness design, safety, and monitoring <span class="refs">[<a class="ref" href="#pub-gitswarm">?</a>]</span></li>
-        </ul>
-      </div>
-
-      <div class="entry">
-        <div class="entry-head">
-          <div class="entry-title">Meta, Ads &amp; Ranking, <span class="entry-role">Graduate Student Researcher</span></div>
-          <div class="entry-date">May 2025 – May 2026</div>
+        <div class="cv-role">
+          <div class="role-head">
+            <div class="role-title"><span class="entry-role">Research Scientist Intern</span>, Meta Superintelligence Labs (MSL), Reality Labs</div>
+            <div class="entry-date">Jun 2026 – present</div>
+          </div>
+          <ul class="bullets">
+            <li>Training autonomous research agents by focusing learning on the decisions that allocate research effort <span class="refs">[<a class="ref" href="#pub-mira">?</a>]</span></li>
+            <li>Scaling autonomous research with agent swarms: training, harness design, safety, and monitoring <span class="refs">[<a class="ref" href="#pub-gitswarm">?</a>]</span></li>
+          </ul>
         </div>
-        <ul class="bullets">
-          <li>Research directions: LLM self-improvement, multi-turn and multi-agent RL, and credit assignment for reasoning <span class="refs">[<a class="ref" href="#pub-iterpo">?</a>, <a class="ref" href="#pub-srpo">?</a>, <a class="ref" href="#pub-thought-ics">?</a>, <a class="ref" href="#pub-maca">?</a>]</span></li>
-          <li>Collaborations on sycophancy <span class="refs">[<a class="ref" href="#pub-sycophancy">?</a>]</span>, reward hacking <span class="refs">[<a class="ref" href="#pub-hack-verifiable">?</a>]</span>, gradient imbalance in multi-task RL <span class="refs">[<a class="ref" href="#pub-gradients">?</a>]</span>, reasoning with privileged information <span class="refs">[<a class="ref" href="#pub-ocgrpo">?</a>]</span>, and black-box adaptation via logit bias <span class="refs">[<a class="ref" href="#pub-logitbias">?</a>]</span></li>
-        </ul>
+        <div class="cv-role">
+          <div class="role-head">
+            <div class="role-title"><span class="entry-role">Graduate Student Researcher</span>, Ads &amp; Ranking</div>
+            <div class="entry-date">May 2025 – May 2026</div>
+          </div>
+          <ul class="bullets">
+            <li>Research directions: LLM self-improvement, multi-turn and multi-agent RL, and credit assignment for reasoning <span class="refs">[<a class="ref" href="#pub-iterpo">?</a>, <a class="ref" href="#pub-srpo">?</a>, <a class="ref" href="#pub-thought-ics">?</a>, <a class="ref" href="#pub-maca">?</a>]</span></li>
+            <li>Collaborations on sycophancy <span class="refs">[<a class="ref" href="#pub-sycophancy">?</a>]</span>, reward hacking <span class="refs">[<a class="ref" href="#pub-hack-verifiable">?</a>]</span>, gradient imbalance in multi-task RL <span class="refs">[<a class="ref" href="#pub-gradients">?</a>]</span>, reasoning with privileged information <span class="refs">[<a class="ref" href="#pub-ocgrpo">?</a>]</span>, and black-box adaptation via logit bias <span class="refs">[<a class="ref" href="#pub-logitbias">?</a>]</span></li>
+          </ul>
+        </div>
       </div>
 
       <div class="entry">
@@ -226,26 +236,32 @@
 
       <div class="entry">
         <div class="entry-head">
-          <div class="entry-title">VividQ, <span class="entry-role">AI Intern, Computer Vision</span></div>
-          <div class="entry-date">May 2022 – Sep 2022</div>
+          <div class="entry-title">VividQ</div>
+          <div class="entry-date">Jun 2021 – Sep 2022</div>
         </div>
-        <ul class="bullets">
-          <li>Developed a camera-in-the-loop neural network system for gradient-based optimization of non-differentiable physical systems, modeling and correcting SLM pixel crosstalk in the Fresnel region</li>
-          <li>Built a low-compute ML pipeline for real-time optimization on holographic projectors, with parameterized wave propagation and phase retrieval models</li>
-        </ul>
+        <div class="cv-role">
+          <div class="role-head">
+            <div class="role-title"><span class="entry-role">AI Intern, Computer Vision</span></div>
+            <div class="entry-date">May 2022 – Sep 2022</div>
+          </div>
+          <ul class="bullets">
+            <li>Developed a camera-in-the-loop neural network system for gradient-based optimization of non-differentiable physical systems, modeling and correcting SLM pixel crosstalk in the Fresnel region</li>
+            <li>Built a low-compute ML pipeline for real-time optimization on holographic projectors, with parameterized wave propagation and phase retrieval models</li>
+          </ul>
+        </div>
+        <div class="cv-role">
+          <div class="role-head">
+            <div class="role-title"><span class="entry-role">Research Fellow</span></div>
+            <div class="entry-date">Jun 2021 – May 2022</div>
+          </div>
+          <p class="entry-note">Conducted as a fellow at the R42 Group / AI Institute</p>
+          <ul class="bullets">
+            <li>Led development of a real-time 3D data streaming pipeline that enabled the world's first live 3D holographic conference call</li>
+            <li>Built software for hologram projection and depth-data extraction, encoding, and transmission, plus an app for capturing live RGBZ point clouds from smartphones</li>
+          </ul>
+        </div>
       </div>
 
-      <div class="entry">
-        <div class="entry-head">
-          <div class="entry-title">VividQ, <span class="entry-role">Research Fellow</span></div>
-          <div class="entry-date">Jun 2021 – May 2022</div>
-        </div>
-        <p class="entry-note">Conducted as a fellow at the R42 Group / AI Institute</p>
-        <ul class="bullets">
-          <li>Led development of a real-time 3D data streaming pipeline that enabled the world's first live 3D holographic conference call</li>
-          <li>Built software for hologram projection and depth-data extraction, encoding, and transmission, plus an app for capturing live RGBZ point clouds from smartphones</li>
-        </ul>
-      </div>
     </section>
 
     <section id="publications">
