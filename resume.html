@@ -122,7 +122,7 @@
 
       <div class="entry">
         <div class="entry-head">
-          <div class="entry-title">Columbia University, LIINC Lab, <span class="entry-role">Graduate Student Researcher</span></div>
+          <div class="entry-title">Columbia University, LIINC Lab, <span class="entry-role">Ph.D. Candidate</span></div>
           <div class="entry-date">Sep 2024 – present</div>
         </div>
         <p class="entry-lead">Research focus: training autonomous research capabilities, long-horizon RL, and credit assignment in LLM agents (in collaboration with Meta)</p>
@@ -131,8 +131,30 @@
           <li><strong>Agent swarms:</strong> Scaling autonomous research with swarms of agents <span class="refs">[<a class="ref" href="#pub-gitswarm">1</a>]</span>; training, harness design, safety, and monitoring</li>
           <li><strong>Long-horizon RL and credit assignment:</strong> Showed that there is value in focusing learning on improvable states, and designed RL post-training methods where the model self-localizes erroneous steps in its reasoning, resets to them, and learns from counterfactual continuations <span class="refs">[<a class="ref" href="#pub-srpo">5</a>, <a class="ref" href="#pub-thought-ics">9</a>]</span></li>
           <li><strong>Multi-turn RL for conversational agents:</strong> Enabled multi-turn RL for training e-commerce agents without a user simulator in the loop, by training value functions to predict expected outcomes from partial conversation states <span class="refs">[<a class="ref" href="#pub-iterpo">3</a>]</span></li>
-          <li><strong>Environments and simulation:</strong> Built environments and benchmarks for autoresearch <span class="refs">[<a class="ref" href="#pub-mira">2</a>]</span>, user simulation <span class="refs">[<a class="ref" href="#pub-iterpo">3</a>]</span>, recommender-system simulation and belief updating <span class="refs">[<a class="ref" href="#pub-bayesbench">4</a>]</span>, and reward hacking <span class="refs">[<a class="ref" href="#pub-hack-verifiable">6</a>]</span></li>
-          <li><strong>Also:</strong> Self-improvement from multi-agent debate <span class="refs">[<a class="ref" href="#pub-maca">10</a>]</span>; gradient imbalance in multi-task RL post-training <span class="refs">[<a class="ref" href="#pub-gradients">8</a>]</span>; implicit human feedback from eye-tracking <span class="refs">[<a class="ref" href="#pub-gaze">7</a>]</span></li>
+          <li><strong>Environments and simulation:</strong> Built environments and benchmarks for autoresearch <span class="refs">[<a class="ref" href="#pub-mira">2</a>]</span>, user simulation <span class="refs">[<a class="ref" href="#pub-iterpo">3</a>]</span>, and recommender-system simulation and belief updating <span class="refs">[<a class="ref" href="#pub-bayesbench">4</a>]</span></li>
+          <li><strong>Also:</strong> Self-improvement from multi-agent debate <span class="refs">[<a class="ref" href="#pub-maca">10</a>]</span>; implicit human feedback from eye-tracking <span class="refs">[<a class="ref" href="#pub-gaze">7</a>]</span></li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">Meta Superintelligence Labs (MSL), Reality Labs, <span class="entry-role">Research Scientist Intern</span></div>
+          <div class="entry-date">Jun 2026 – present</div>
+        </div>
+        <ul class="bullets">
+          <li>Training autonomous research agents by focusing learning on the decisions that allocate research effort <span class="refs">[<a class="ref" href="#pub-mira">?</a>]</span></li>
+          <li>Scaling autonomous research with agent swarms: training, harness design, safety, and monitoring <span class="refs">[<a class="ref" href="#pub-gitswarm">?</a>]</span></li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">Meta, Ads &amp; Ranking, <span class="entry-role">Graduate Student Researcher</span></div>
+          <div class="entry-date">May 2025 – May 2026</div>
+        </div>
+        <ul class="bullets">
+          <li>Research directions: LLM self-improvement, multi-turn and multi-agent RL, and credit assignment for reasoning <span class="refs">[<a class="ref" href="#pub-iterpo">?</a>, <a class="ref" href="#pub-srpo">?</a>, <a class="ref" href="#pub-thought-ics">?</a>, <a class="ref" href="#pub-maca">?</a>]</span></li>
+          <li>Collaborations on sycophancy <span class="refs">[<a class="ref" href="#pub-sycophancy">?</a>]</span>, reward hacking <span class="refs">[<a class="ref" href="#pub-hack-verifiable">?</a>]</span>, gradient imbalance in multi-task RL <span class="refs">[<a class="ref" href="#pub-gradients">?</a>]</span>, reasoning with privileged information <span class="refs">[<a class="ref" href="#pub-ocgrpo">?</a>]</span>, and black-box adaptation via logit bias <span class="refs">[<a class="ref" href="#pub-logitbias">?</a>]</span></li>
         </ul>
       </div>
 
@@ -260,6 +282,16 @@
           <div class="pub-meta"><span class="pub-venue">NeurIPS 2026</span><span class="pub-links"><a href="https://arxiv.org/abs/2511.21638">Paper</a><a href="https://iterativepo.github.io/">Blog</a><a href="https://github.com/IterativeGRPO/IterativeGRPO">Code</a></span></div>
           <div class="pub-workshop">ICLR 2026 Workshop on Lifelong Agents: Learning, Aligning, Evolving</div>
         </li>
+        <li id="pub-ocgrpo">
+          <div class="pub-title">Off-Context GRPO: Learning to Reason on Hard Problems using Privileged Information</div>
+          <div class="pub-authors">Priyank Agrawal, <strong>Ankur Samanta</strong>, Shervin Ghasemlou, Boris Vidolov, Jalaj Bhandari, Kavosh Asadi, Daniel Jiang, Aditya Modi</div>
+          <div class="pub-meta"><span class="pub-venue">arXiv 2026</span><span class="pub-links"><a href="https://arxiv.org/abs/2607.19313">Paper</a></span></div>
+        </li>
+        <li id="pub-logitbias">
+          <div class="pub-title">Frustratingly Simple Black-Box Adaptation of Language Models via Logit Bias</div>
+          <div class="pub-authors">Ofek I. Cohen, Lior Shani, Aviv Rosenberg, <strong>Ankur Samanta</strong>, Tal Wagner, Yonathan Efroni</div>
+          <div class="pub-meta"><span class="pub-venue">arXiv 2026</span><span class="pub-links"><a href="https://arxiv.org/abs/2607.22837">Paper</a></span></div>
+        </li>
         <li id="pub-bayesbench">
           <div class="pub-title">BayesBench: Evaluating LLM Belief Trajectories Under Multi-Turn Evidence Accumulation</div>
           <div class="pub-authors"><strong>Ankur Samanta</strong>, Akshayaa Magesh, Tal Lancewicki, Ayush Jain, Youliang Yu, Paul Sajda, Kaveh Hassani, Aditya Modi, Daniel R. Jiang, Yonathan Efroni</div>
@@ -278,7 +310,7 @@
         <li id="pub-gaze">
           <div class="pub-title">Gaze Patterns Predict Preference and Confidence in Pairwise AI Image Evaluation</div>
           <div class="pub-authors">Nikolas Papadopoulos, Shreenithi Navaneethan, Sheng Bai, <strong>Ankur Samanta</strong>, Paul Sajda</div>
-          <div class="pub-meta"><span class="pub-venue">ACM 2026</span><span class="pub-links"><a href="https://arxiv.org/abs/2603.24849">Paper</a><a href="https://doi.org/10.1145/3797246.3803031">DOI</a></span></div>
+          <div class="pub-meta"><span class="pub-venue">ETRA 2026</span><span class="pub-links"><a href="https://arxiv.org/abs/2603.24849">Paper</a><a href="https://doi.org/10.1145/3797246.3803031">DOI</a></span></div>
         </li>
         <li id="pub-gradients">
           <div class="pub-title">Imbalanced Gradients in RL Post-Training of Multi-Task LLMs</div>
